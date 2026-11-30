@@ -65,8 +65,8 @@ public class GlaciteTunnelsConfigScreen extends Screen{
 
   @Override
   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-    graphics.fill(100, 0, effectiveWindowWidth, effectiveWindowHeight, 0xff3d3c42);
-    graphics.fill(100, 4, effectiveWindowWidth-4, effectiveWindowHeight-4, 0xff232226);
+    graphics.fill(100, 0, effectiveWindowWidth, effectiveWindowHeight, Variables.guiColours.get("outline"));
+    graphics.fill(100, 4, effectiveWindowWidth-4, effectiveWindowHeight-4, Variables.guiColours.get("background"));
     super.extractRenderState(graphics, mouseX, mouseY, delta);
   }
 

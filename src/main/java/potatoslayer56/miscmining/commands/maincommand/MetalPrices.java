@@ -17,7 +17,10 @@ public class MetalPrices implements CustomCommand {
     float refUmberPrice = getInstaBuy("REFINED_UMBER");
     float handlePrice = getInstaBuy("BEJEWELED_HANDLE");
     float glacAmalgamPrice = getInstaBuy("GLACITE_AMALGAMATION");
-    clientMessage("§d--------------------------------");
+    float mithrilPlatePrice = getInstaBuy("MITHRIL_PLATE");
+    float perfectPlatePrice = getInstaBuy("PERFECT_PLATE");
+    float skeleKeyPrice = getInstaBuy("SKELETON_KEY");
+    clientMessage("——————————————————————————————————");
     clientMessage("§7§lTungsten Profit");
     clientMessage("§f §7Enchanted Tungsten\n§f   - §6%,.2f (%,.2f/ench)".formatted(enchantedTungPrice, enchantedTungPrice));
     clientMessage("§f §7Refined Tungsten\n§f   - §6%,.2f (%,.2f/ench)".formatted(refTungPrice, refTungPrice/160));
@@ -28,6 +31,9 @@ public class MetalPrices implements CustomCommand {
     clientMessage("§f §cRefined Umber\n§f   - §6%,.2f (%,.2f/ench)".formatted(refUmberPrice, refUmberPrice/160));
     clientMessage("§f §cUmber Key\n§f   - §6%,.2f (%,.2f/ench)".formatted((umberKeyPrice-handlePrice),(umberKeyPrice-handlePrice)/192));
     clientMessage("§f §cUmber Plate\n§f   - §6%,.2f (%,.2f/ench)".formatted((umberPlatePrice-glacAmalgamPrice),(umberPlatePrice-glacAmalgamPrice)/640));
-    clientMessage("§d--------------------------------");
+    clientMessage("§b§lPerfect Plates Profit");
+    clientMessage("§f §bPerfect Plate\n§f   - §6%,.2f (%,.2f/ench)".formatted(perfectPlatePrice-mithrilPlatePrice-(2*glacAmalgamPrice),(perfectPlatePrice-mithrilPlatePrice-2*glacAmalgamPrice)/1280));
+    clientMessage("§f §bSkeleton Key\n§f   - §6%,.2f (%,.2f/ench)".formatted(skeleKeyPrice-mithrilPlatePrice-(2*glacAmalgamPrice)-handlePrice,(skeleKeyPrice-mithrilPlatePrice-2*glacAmalgamPrice-handlePrice)/1280));
+    clientMessage("§d——————————————————————————————————");
   }
 }

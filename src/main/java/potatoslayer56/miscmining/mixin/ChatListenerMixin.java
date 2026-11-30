@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import potatoslayer56.miscmining.MiscMining;
 import potatoslayer56.miscmining.ShaftParty;
+import potatoslayer56.miscmining.config.Variables;
 import potatoslayer56.miscmining.rendering.ModRenderPipeline;
 
 import java.time.Instant;
@@ -31,11 +31,8 @@ import static potatoslayer56.miscmining.config.Variables.*;
 
 @Mixin(ChatListener.class)
 public class ChatListenerMixin {
-
   @Unique
-  private static boolean nucRunActive;
-  @Unique
-  private static long nucRunStartTime;
+  private static long nucRunStartTime = 0L;
 
   @Inject(method="handleSystemMessage", at = @At("TAIL"))
   private void messageHandling(Component message, boolean remote, CallbackInfo ci) {
@@ -145,6 +142,20 @@ public class ChatListenerMixin {
         }
       }
 
+      if (autoNucleusWarp) {
+        if (message.getString().contains("✦ CRYSTAL FOUND (1/5)")) {
+          sendCommandFromPlayer("warp cn");
+        } else if (message.getString().contains("✦ CRYSTAL FOUND (2/5)")) {
+          sendCommandFromPlayer("warp cn");
+        } else if (message.getString().contains("✦ CRYSTAL FOUND (3/5)")) {
+          sendCommandFromPlayer("warp cn");
+        } else if (message.getString().contains("✦ CRYSTAL FOUND (4/5)")) {
+          sendCommandFromPlayer("warp cn");
+        } else if (message.getString().contains("✦ CRYSTAL FOUND (5/5)")) {
+          sendCommandFromPlayer("warp cn");
+        }
+      }
+
       if (lowToolsNotify) {
         if (message.getString().contains("Jade Crystal")) {
           boolean hasTools = false;
@@ -164,21 +175,21 @@ public class ChatListenerMixin {
       }
 
       if (nucRunPBTracking) {
-        if (message.getString().contains("CRYSTAL NUCLEUS LOOT BUNDLE")) {
-          if (!nucRunActive) {
+        if (message.getString().contains("Pick it up near the Nucleus Vault!")) {
+          if (nucRunStartTime != 0L) {
+            long nucRunEndTime = Instant.now().toEpochMilli();
+            long elapsed = nucRunEndTime - nucRunStartTime;
             nucRunStartTime = Instant.now().toEpochMilli();
-            nucRunActive = true;
-          }
-          else {
-            long endTime = Instant.now().toEpochMilli();
-            long elapsed = endTime - nucRunStartTime;
             if (elapsed < nucRunPB) {
               nucRunPB = elapsed;
               clientPrefixedMessage("Run took %.2fs (§d§lNEW PB§f)".formatted(((float)nucRunPB)/1000));
             }
             else {
-              clientPrefixedMessage("Run took %.2fs".formatted(((float)nucRunPB)/1000));
+              clientPrefixedMessage("Run took %.2fs (PB: %.2fs)".formatted((((float)elapsed)/1000),(((float)nucRunPB)/1000)));
             }
+          }
+          else {
+            nucRunStartTime = Instant.now().toEpochMilli();
           }
         }
       }
@@ -198,19 +209,27 @@ public class ChatListenerMixin {
     }
 
     if (parseChatWaypoints) {
-      Pattern pattern = Pattern.compile("\\{MiscMiningWP,x:\\d{1,3},y:\\d{1,3},z:\\d{1,3}\\}");
-      Matcher matcher = pattern.matcher(message.getString());
-      if (matcher.find()){
-        String wpMessage = matcher.group(0);
-        String[] splits = wpMessage.split(",");
-        String xString = splits[1].replace("x:","");
-        String yString = splits[2].replace("y:","");
-        String zString = splits[3].replace("z:","").replace("}","");
-        int x = Integer.parseInt(xString);
-        int y = Integer.parseInt(yString);
-        int z = Integer.parseInt(zString);
-        clientPrefixedMessage("Parsed waypoint at %d %d %d".formatted(x,y,z));
-        ModRenderPipeline.waypoints.add(new ModRenderPipeline.WaypointRenderState(x,y,z,0f,0f,1f,1f, ModRenderPipeline.waypointTypes.SINGLE));
+      if (!message.getString().contains(Minecraft.getInstance().player.nameAndId().name())) {
+        Pattern pattern = Pattern.compile("\\{MiscMiningWP,x:-?\\d{1,3},y:-?\\d{1,3},z:-?\\d{1,3}\\}");
+        Matcher matcher = pattern.matcher(message.getString());
+        if (matcher.find()) {
+          String wpMessage = matcher.group(0);
+          String[] splits = wpMessage.split(",");
+          String xString = splits[1].replace("x:", "");
+          String yString = splits[2].replace("y:", "");
+          String zString = splits[3].replace("z:", "").replace("}", "");
+          int x = Integer.parseInt(xString);
+          int y = Integer.parseInt(yString);
+          int z = Integer.parseInt(zString);
+
+          float a = Integer.valueOf(Integer.toHexString(Variables.waypointColours.get("chat")).substring(0,2),16).floatValue()/255;
+          float r = Integer.valueOf(Integer.toHexString(Variables.waypointColours.get("chat")).substring(2,4),16).floatValue()/255;
+          float g = Integer.valueOf(Integer.toHexString(Variables.waypointColours.get("chat")).substring(4,6),16).floatValue()/255;
+          float b = Integer.valueOf(Integer.toHexString(Variables.waypointColours.get("chat")).substring(6,8),16).floatValue()/255;
+
+          clientPrefixedMessage("Parsed waypoint at %d %d %d".formatted(x, y, z));
+          ModRenderPipeline.waypoints.add(new ModRenderPipeline.WaypointRenderState(x,y,z,r,g,b,a,ModRenderPipeline.waypointTypes.SINGLE));
+        }
       }
     }
   }

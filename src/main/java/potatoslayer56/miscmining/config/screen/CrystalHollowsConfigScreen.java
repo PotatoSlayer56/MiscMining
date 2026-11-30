@@ -51,6 +51,7 @@ public class CrystalHollowsConfigScreen extends Screen{
     widgetMap = configOption(114,134,"Mole Reminder","Reminds you to equip mole after grabbing all 5 crystals",Variables.moleRemind,widgetMap,this.font,"moleremind");
     widgetMap = configOption(114,174,"Day Counter","Shows you the current day, green = safe to leave",Variables.dayCounter,widgetMap,this.font,"daycounter");
     widgetMap = configOption(114,214,"Bal Spawning Message","Send 'bal spawning' to party chat when bal is spawning",Variables.balSpawningMessage,widgetMap,this.font,"balspawning");
+    widgetMap = configOption(114,254,"Auto Nucleus warp","Automatically warps you back to nucleus after collecting a crystal",Variables.autoNucleusWarp,widgetMap,this.font,"autowarp");
 
     SidebarWidget sidebarWidget = new SidebarWidget(100, effectiveWindowHeight, ScreenUtils.CATEGORIES.CRYSTALHOLLOWS, this.font);
 
@@ -62,8 +63,8 @@ public class CrystalHollowsConfigScreen extends Screen{
 
   @Override
   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-    graphics.fill(100, 0, effectiveWindowWidth, effectiveWindowHeight, 0xff3d3c42);
-    graphics.fill(100, 4, effectiveWindowWidth-4, effectiveWindowHeight-4, 0xff232226);
+    graphics.fill(100, 0, effectiveWindowWidth, effectiveWindowHeight, Variables.guiColours.get("outline"));
+    graphics.fill(100, 4, effectiveWindowWidth-4, effectiveWindowHeight-4, Variables.guiColours.get("background"));
     super.extractRenderState(graphics, mouseX, mouseY, delta);
   }
 
@@ -80,6 +81,7 @@ public class CrystalHollowsConfigScreen extends Screen{
     Variables.nucRunPBTracking = ((ToggleWidget) widgetMap.get("nucrunpbtoggle")).getState();
     Variables.dayCounter = ((ToggleWidget) widgetMap.get("daycountertoggle")).getState();
     Variables.balSpawningMessage = ((ToggleWidget) widgetMap.get("balspawningtoggle")).getState();
+    Variables.autoNucleusWarp = ((ToggleWidget) widgetMap.get("autowarptoggle")).getState();
     SaveLoad.save();
   }
 

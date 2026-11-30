@@ -11,9 +11,10 @@ import java.util.Map;
 public class ScreenUtils {
 
   public enum CATEGORIES {
-    CRYSTALHOLLOWS(),
-    GLACITETUNNELS(),
-    MISC();
+    CRYSTALHOLLOWS,
+    GLACITETUNNELS,
+    MISC,
+    COLOURS
   }
 
   public static Map<String, AbstractWidget> configOption(int x, int y, String title, String description, boolean option, Map<String, AbstractWidget> widgetMap, Font font, String id) {

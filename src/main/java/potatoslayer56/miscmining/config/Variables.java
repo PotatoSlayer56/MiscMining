@@ -19,6 +19,9 @@ public class Variables {
   public static Vector2i dayCounterPosition = new Vector2i(100,100);
   public static boolean parseChatWaypoints = true;
   public static boolean balSpawningMessage = false;
+  public static boolean autoNucleusWarp = false;
+  public static Map<String, Integer> guiColours = new HashMap<>();
+  public static Map<String, Integer> waypointColours = new HashMap<>();
 
   public static Map<String, Integer> defaultLapisCountsConfig() {
     Map<String, Integer> config = new HashMap<>();
@@ -50,9 +53,21 @@ public class Variables {
     return config;
   }
 
-  public static void setDefaults() {
-    shaftLapisCounts = defaultLapisCountsConfig();
-    shamelessPlug = false;
-    crystalNotify = false;
+  public static Map<String, Integer> defaultGuiColours() {
+    Map<String, Integer> config = new HashMap<>();
+    config.put("background",0xFF232226);
+    config.put("outline",0xFF3D3C42);
+    config.put("sidebarBackground",0xFF2B2A2E);
+    config.put("sidebarActive",0xFF4D4E54);
+    config.put("sidebarInactive",0xFF3D3C42);
+    return config;
+  }
+
+  public static Map<String, Integer> defaultWaypointColours() {
+    Map<String, Integer> config = new HashMap<>();
+    config.put("jungleCheese",0xFF00FF00);
+    config.put("bal",0xFFFF0000);
+    config.put("chat",0xFF0000FF);
+    return config;
   }
 }

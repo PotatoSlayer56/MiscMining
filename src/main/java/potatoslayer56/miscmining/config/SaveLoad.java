@@ -28,6 +28,10 @@ public class SaveLoad {
     jsonData.put("daycounterposy", Variables.dayCounterPosition.y);
     jsonData.put("lapisparty", LapisParty.inLapisParty);
     jsonData.put("parsechatwaypoints", Variables.parseChatWaypoints);
+    jsonData.put("autonucleuswarp", Variables.autoNucleusWarp);
+    jsonData.put("balspawning", Variables.balSpawningMessage);
+    jsonData.put("guicolours", Variables.guiColours);
+    jsonData.put("waypointcolours", Variables.waypointColours);
     String jsonString = jsonData.toString();
     try {
       FileWriter fileWriter = new FileWriter(configPath);
@@ -58,11 +62,13 @@ public class SaveLoad {
       try { Variables.moleRemind = jsonData.getBoolean("moleremind"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
       try { Variables.nucRunPBTracking = jsonData.getBoolean("nucrunpbtracking"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
       try { Variables.nucRunPB = jsonData.getLong("nucrunpb"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
-      try { LapisParty.inLapisParty = jsonData.getBoolean("lapisparty"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
       try { Variables.dayCounter = jsonData.getBoolean("daycounter"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
       try { Variables.dayCounterPosition.x = jsonData.getInt("daycounterposx"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
       try { Variables.dayCounterPosition.y = jsonData.getInt("daycounterposy"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
+      try { LapisParty.inLapisParty = jsonData.getBoolean("lapisparty"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
       try { Variables.parseChatWaypoints = jsonData.getBoolean("parsechatwaypoints"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
+      try { Variables.autoNucleusWarp = jsonData.getBoolean("autonucleuswarp"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
+      try { Variables.balSpawningMessage = jsonData.getBoolean("balspawning"); } catch (JSONException e) { MiscMining.log("Entry missing from config"); }
 
       Variables.shaftLapisCounts = new HashMap<>();
 
@@ -78,9 +84,36 @@ public class SaveLoad {
         Variables.shaftLapisCounts.putIfAbsent(type, count);
       });
 
+      Variables.guiColours = new HashMap<>();
+
+      try {
+        jsonData.getJSONObject("guicolours").toMap().forEach((type, colour) -> {
+          Variables.guiColours.put(type, (Integer) colour);
+        });
+      } catch (JSONException e) {
+        MiscMining.log("Entry missing from config");
+      }
+
+      Variables.defaultGuiColours().forEach((type, colour) -> {
+        Variables.guiColours.putIfAbsent(type, colour);
+      });
+
+      Variables.waypointColours = new HashMap<>();
+
+      try {
+        jsonData.getJSONObject("waypointcolours").toMap().forEach((type, colour) -> {
+          Variables.waypointColours.put(type, (Integer) colour);
+        });
+      } catch (JSONException e) {
+        MiscMining.log("Entry missing from config");
+      }
+
+      Variables.defaultWaypointColours().forEach((type, colour) -> {
+        Variables.waypointColours.putIfAbsent(type, colour);
+      });
+
     } catch (Exception e) {
       MiscMining.log("Error with config file, setting default");
-      Variables.setDefaults();
       save();
     }
   }
