@@ -2,7 +2,7 @@ package potatoslayer56.miscmining.commands.maincommand;
 
 import net.minecraft.client.Minecraft;
 import potatoslayer56.miscmining.commands.CustomCommand;
-import potatoslayer56.miscmining.config.screen.HudDragScreen;
+import potatoslayer56.miscmining.config.screen.subscreens.HudDragScreen;
 
 public class HudCommand implements CustomCommand {
   @Override

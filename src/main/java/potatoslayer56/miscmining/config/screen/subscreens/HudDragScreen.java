@@ -1,4 +1,4 @@
-package potatoslayer56.miscmining.config.screen;
+package potatoslayer56.miscmining.config.screen.subscreens;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -9,6 +9,7 @@ import org.joml.Vector2i;
 import org.jspecify.annotations.Nullable;
 import potatoslayer56.miscmining.config.SaveLoad;
 import potatoslayer56.miscmining.config.Variables;
+import potatoslayer56.miscmining.config.screen.widgets.DraggableHudWidget;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -22,9 +22,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import potatoslayer56.miscmining.commands.*;
 import potatoslayer56.miscmining.commands.maincommand.*;
-import potatoslayer56.miscmining.commands.shaftparty.ShaftMiningCommand;
 import potatoslayer56.miscmining.config.SaveLoad;
 import potatoslayer56.miscmining.config.Variables;
+import potatoslayer56.miscmining.config.screen.widgets.TypeBox;
 import potatoslayer56.miscmining.partyfinder.PartyFinder;
 import potatoslayer56.miscmining.rendering.ModRenderPipeline;
 import potatoslayer56.miscmining.rendering.hud.DayCounterHudElement;
@@ -62,6 +62,8 @@ public class MiscMining implements ModInitializer {
 
   public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+  public static TypeBox activeTypeBox = null;
+
   @Override
   public void onInitialize() {
     locketPrice = getLowestBin("SHATTERED_PENDANT");
@@ -93,11 +95,10 @@ public class MiscMining implements ModInitializer {
     registerSubCommand("config", new ConfigSubcommand());
     registerSubCommand("atbal", new AtBalCommand());
     registerSubCommand("hud", new HudCommand());
-    //registerSubCommand("dev", new Dev());
+    registerSubCommand("dev", new Dev());
 
     MainCommand.register();
     ShaftParty.init();
-    ShaftMiningCommand.register();
     PartyFinder.init();
 
     SaveLoad.load();

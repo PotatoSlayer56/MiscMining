@@ -4,7 +4,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.minecraft.client.Minecraft;
-import potatoslayer56.miscmining.config.screen.CrystalHollowsConfigScreen;
+import potatoslayer56.miscmining.config.screen.MainScreen;
 
 import static potatoslayer56.miscmining.MiscMining.subCommands;
 
@@ -14,7 +14,7 @@ public class MainCommand {
       commandDispatcher.register(ClientCommands.literal("miscmining")
         .executes(commandContext -> {
           Minecraft.getInstance().execute(() -> {
-            Minecraft.getInstance().gui.setScreen(new CrystalHollowsConfigScreen(Minecraft.getInstance().gui.screen()));
+            Minecraft.getInstance().gui.setScreen(new MainScreen(Minecraft.getInstance().gui.screen()));
           });
           return 0;
         })
@@ -35,7 +35,7 @@ public class MainCommand {
       commandDispatcher.register(ClientCommands.literal("mm")
           .executes(commandContext -> {
             Minecraft.getInstance().execute(() -> {
-              Minecraft.getInstance().gui.setScreen(new CrystalHollowsConfigScreen(Minecraft.getInstance().gui.screen()));
+              Minecraft.getInstance().gui.setScreen(new MainScreen(Minecraft.getInstance().gui.screen()));
             });
             return 0;
           })

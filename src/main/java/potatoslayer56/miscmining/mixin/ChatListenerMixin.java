@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import potatoslayer56.miscmining.MiscMining;
 import potatoslayer56.miscmining.ShaftParty;
 import potatoslayer56.miscmining.config.Variables;
 import potatoslayer56.miscmining.rendering.ModRenderPipeline;
@@ -20,6 +21,7 @@ import java.util.Objects;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -37,30 +39,43 @@ public class ChatListenerMixin {
   @Inject(method="handleSystemMessage", at = @At("TAIL"))
   private void messageHandling(Component message, boolean remote, CallbackInfo ci) {
     if (!message.getString().contains("§9Party §8> ") && !message.getString().contains("§2Guild > ") && !message.getString().contains("§bCo-op > ")) {
-      if (!waitingForJoin.isEmpty() && message.getString().contains("joined the party")) {
+      if (!waitingForJoin.isEmpty() && message.getString().contains("joined the party.")) {
+        clientMessage(String.valueOf(waitingForJoin.size()));
+        clientMessage(String.valueOf(waitingForEnter.size()));
         waitingForJoin.forEach(ign -> {
           if (message.getString().contains(ign)) {
-            sendCommandFromPlayer("p warp");
-            if (shamelessPlug) {
-              ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-              scheduler.schedule(() -> {
-                sendToPartyChat("Automatically warped into 2l+ shaft");
-              }, 1000L, TimeUnit.MILLISECONDS);
-              scheduler.shutdown();
-            }
-          }
-        });
-      }
-
-      if (!waitingForJoin.isEmpty() && message.getString().contains("entered the mineshaft")) {
-        waitingForJoin.forEach(ign -> {
-          if (message.getString().contains(ign)) {
+            clientMessage(ign);
             waitingForJoin.remove(ign);
           }
-          if (waitingForJoin.isEmpty()) {
-            sendCommandFromPlayer("p disband");
+        });
+        AtomicBoolean x = new AtomicBoolean(false);
+        shaftPartyMembers.forEach((ign, type) -> {
+          if (waitingForJoin.contains(ign)) {
+            x.set(true);
           }
         });
+        if (!x.get()) {
+          sendToPartyChat("p warp");
+        }
+      }
+
+      if (!waitingForEnter.isEmpty() && message.getString().contains("entered the mineshaft")) {
+        MiscMining.log("5");
+        waitingForEnter.forEach(ign -> {
+          MiscMining.log("precheck enter loop - %s".formatted(ign));
+          if (message.getString().contains(ign)) {
+            MiscMining.log("during check enter loop - %s".formatted(ign));
+            clientMessage(ign);
+            waitingForEnter.remove(ign);
+          }
+          MiscMining.log("after check enter loop - %s".formatted(ign));
+        });
+        MiscMining.log("6");
+        if (waitingForEnter.isEmpty()) {
+          MiscMining.log("7");
+          sendCommandFromPlayer("p disband");
+          MiscMining.log("8");
+        }
       }
 
       if (inShaftParty) {
@@ -98,13 +113,17 @@ public class ChatListenerMixin {
         shaftType = getPlayerShaftType();
 
         if (inShaftParty) {
+          waitingForJoin = new ArrayList<>();
+          waitingForEnter = new ArrayList<>();
           ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
           AtomicInteger x = new AtomicInteger();
           shaftPartyMembers.forEach((member, type) -> {
             if (shaftCategories.get(type).containsKey(shaftType) && getLapisCorpseCount() >= shaftCategories.get(type).get(shaftType)) {
+              clientMessage(member);
               scheduler.schedule(() -> {
                 sendCommandFromPlayer("p %s".formatted(member));
                 waitingForJoin.add(member);
+                waitingForEnter.add(member);
               }, 1000L * x.get(), TimeUnit.MILLISECONDS);
               x.addAndGet(1);
             }
@@ -113,6 +132,10 @@ public class ChatListenerMixin {
         } else if (inLapisParty && getLapisCorpseCount() >= 2) {
           sendToPartyChat("!pt");
           waitingForPartyTransfer = true;
+        }
+
+        if (shaftAnnounce && !Objects.equals(shaftType, "N/A")) {
+          sendToPartyChat("Entered shaft - Type:%s - Corspes:%dL,%dT,%dU".formatted(shaftType,getLapisCorpseCount(),getTungstenCorpseCount(),getUmberCorpseCount()));
         }
       }
 

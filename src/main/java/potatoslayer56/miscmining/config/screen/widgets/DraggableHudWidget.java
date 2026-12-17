@@ -1,4 +1,4 @@
-package potatoslayer56.miscmining.config.screen;
+package potatoslayer56.miscmining.config.screen.widgets;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
