@@ -25,6 +25,7 @@ import potatoslayer56.miscmining.commands.maincommand.*;
 import potatoslayer56.miscmining.config.SaveLoad;
 import potatoslayer56.miscmining.config.Variables;
 import potatoslayer56.miscmining.config.screen.widgets.TypeBox;
+import potatoslayer56.miscmining.mutedchat.MutedChat;
 import potatoslayer56.miscmining.partyfinder.PartyFinder;
 import potatoslayer56.miscmining.rendering.ModRenderPipeline;
 import potatoslayer56.miscmining.rendering.hud.DayCounterHudElement;
@@ -100,6 +101,9 @@ public class MiscMining implements ModInitializer {
     MainCommand.register();
     ShaftParty.init();
     PartyFinder.init();
+    MutedChatCommand.register();
+
+    MutedChat.connectToMqtt();
 
     SaveLoad.load();
 

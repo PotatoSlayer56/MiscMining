@@ -19,6 +19,9 @@ dependencies {
 
 	implementation "org.json:json:20260814"
 	include "org.json:json:20260814"
+
+	implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+	include 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
 }
 
 processResources {

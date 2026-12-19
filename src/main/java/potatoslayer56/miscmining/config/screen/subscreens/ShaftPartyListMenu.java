@@ -26,6 +26,8 @@ public class ShaftPartyListMenu extends Screen {
 
   Map<String, ToggleWidget> toggleWidgetMap = new HashMap<>();
 
+  ToggleWidget shaftPartyToggle = new ToggleWidget(175,108,Minecraft.getInstance().font.lineHeight+8,Minecraft.getInstance().font.lineHeight+8,ShaftParty.inShaftParty);
+
   TypeBox usernameTypeBox = new TypeBox(108,128,120,Component.literal("Username:"),16);
   GoodButton usernameAddButton = new GoodButton(300,128,30,Minecraft.getInstance().font.lineHeight+8,Component.literal("Add"),() -> {
     if (!shaftPartyMembers.containsKey(usernameTypeBox.getText())) {
@@ -71,10 +73,15 @@ public class ShaftPartyListMenu extends Screen {
         toggleWidgetMap.forEach((user, toggleWidget) -> {
           shaftPartyMembers.get(user).active = toggleWidget.getState();
         });
+        ShaftParty.inShaftParty = shaftPartyToggle.getState();
         Minecraft.getInstance().gui.setScreen(new ShaftPartyMemberMenu(ign,shaftOptions,this));
       });
       GoodButton removeButton = new GoodButton(232,y.get(),Minecraft.getInstance().font.width("X")+8,Minecraft.getInstance().font.lineHeight+8,Component.literal("X"),() -> {
         shaftPartyMembers.remove(ign);
+        toggleWidgetMap.forEach((user, toggleWidget) -> {
+          shaftPartyMembers.get(user).active = toggleWidget.getState();
+        });
+        ShaftParty.inShaftParty = shaftPartyToggle.getState();
         Minecraft.getInstance().gui.setScreen(new ShaftPartyListMenu(parent));
       });
       ToggleWidget toggleButton = new ToggleWidget(252,y.get(),Minecraft.getInstance().font.lineHeight+8,Minecraft.getInstance().font.lineHeight+8,shaftOptions.active);
@@ -85,6 +92,7 @@ public class ShaftPartyListMenu extends Screen {
       y.set(y.get()+Minecraft.getInstance().font.lineHeight+12);
     });
 
+    this.addRenderableWidget(shaftPartyToggle);
     this.addRenderableWidget(usernameTypeBox);
     this.addRenderableWidget(usernameAddButton);
   }
@@ -93,7 +101,7 @@ public class ShaftPartyListMenu extends Screen {
   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
     graphics.fill(100,100,400,400, Variables.guiColours.get("accent"));
     graphics.fill(104,104,396,396,Variables.guiColours.get("background"));
-    graphics.text(Minecraft.getInstance().font,"Shaft Party",108,108,Variables.guiColours.get("text"));
+    graphics.text(Minecraft.getInstance().font,"Shaft Party",108,112,Variables.guiColours.get("text"));
     super.extractRenderState(graphics, mouseX, mouseY, delta);
   }
 
@@ -103,6 +111,7 @@ public class ShaftPartyListMenu extends Screen {
     toggleWidgetMap.forEach((ign, toggleWidget) -> {
       shaftPartyMembers.get(ign).active = toggleWidget.getState();
     });
+    ShaftParty.inShaftParty = shaftPartyToggle.getState();
     SaveLoad.save();
     Minecraft.getInstance().gui.setScreen(this.parent);
   }

@@ -12,6 +12,7 @@ import potatoslayer56.miscmining.config.screen.modules.Category;
 import potatoslayer56.miscmining.config.screen.modules.MenuModule;
 import potatoslayer56.miscmining.config.screen.modules.Module;
 import potatoslayer56.miscmining.config.screen.subscreens.GuiColoursMenu;
+import potatoslayer56.miscmining.config.screen.subscreens.MutedChatListMenu;
 import potatoslayer56.miscmining.config.screen.subscreens.ShaftPartyListMenu;
 import potatoslayer56.miscmining.config.screen.subscreens.WaypointColoursMenu;
 
@@ -40,6 +41,7 @@ public class MainScreen extends Screen {
   Module parseChatWaypointsModule = new Module("Parse Chat Waypoints","Takes waypoints from chat and adds them",Variables.parseChatWaypoints);
   MenuModule guiColoursModule = new MenuModule("Gui Colours","Change the gui's colour scheme", new GuiColoursMenu(null));
   MenuModule waypointColoursModule = new MenuModule("Waypoint Colours","Change the waypoint's colour scheme", new WaypointColoursMenu(null));
+  MenuModule mutedChatModule = new MenuModule("Muted Chat","Configure MutedChat Users", new MutedChatListMenu(null));
 
   public MainScreen(@Nullable Screen parent) {
     this.parent = parent;
@@ -66,6 +68,7 @@ public class MainScreen extends Screen {
     miscCategory.registerModule(parseChatWaypointsModule);
     miscCategory.registerModule(guiColoursModule);
     miscCategory.registerModule(waypointColoursModule);
+    miscCategory.registerModule(mutedChatModule);
 
     this.addRenderableWidget(crystalHollowsCategory);
     this.addRenderableWidget(glaciteTunnelsCategory);
